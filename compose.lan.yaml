@@ -1,0 +1,13 @@
+# Belső hálózati tabletek (sorszámkiadó, kijelző): a belső bejáratot a gép LAN-címén is kiajánlja.
+# Az alap compose.yaml mindent csak a 127.0.0.1-re köt; ez a felülírás csak ezt az egy portot nyitja meg.
+#
+# Indítás (a LAN_BIND_IP a gép címe a rendelő hálózatán, pl. 192.168.10.5):
+#   LAN_BIND_IP=192.168.10.5 docker compose -f compose.yaml -f compose.lan.yaml up -d web
+# Vissza a csak helyi kötéshez:
+#   docker compose up -d web
+#
+# A nyilvános bejárat (8081) itt sem nyílik meg a hálózatra. Részletek: docs/UZEMELTETES.md.
+services:
+    web:
+        ports:
+            - '${LAN_BIND_IP:?Add meg a LAN_BIND_IP-t: a gép címe a rendelő hálózatán}:8080:80'

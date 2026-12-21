@@ -1,0 +1,1 @@
+<a href="tel:{{ str_replace(' ', '', config('clinic.phone')) }}" class="text-link" style="color:#006A6F;font-weight:700;white-space:nowrap;">{{ config('clinic.phone') }}</a>

@@ -1,0 +1,36 @@
+# A demó képébe (docker/demo/Dockerfile) csak a forrás kerül: titok, függőség és helyi kimenet nem.
+# A fejlesztői kép (docker/php/Dockerfile) a forrást nem másolja, rá ez nem hat.
+.env
+.env.*
+!.env.example
+!.env.demo.example
+vendor
+node_modules
+public/build
+public/hot
+public/storage
+public/fonts-manifest.dev.json
+bootstrap/cache/*.php
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing
+storage/inertia-devtools
+storage/pail
+storage/*.key
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
+backups
+test-results
+test-results-*
+playwright-report
+.claude
+# Dokumentáció: a buildhez és a futáshoz nem kell, a demó forrásával se kerüljön fel (Railway).
+docs
+*.md
+.ai
+.impeccable
+.git
+*.jpg

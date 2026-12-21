@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T08:52:58Z",
+  "title": "Design System: Minta Állatorvosi Rendelő",
+  "extensions": {
+    "colorMeta": {
+      "turquoise": {
+        "role": "primary",
+        "displayName": "Márkatürkiz",
+        "canonical": "#12bac0",
+        "purpose": "Mező: gazdi fejléc, kijelző, sorszámkiadó; rajta csak tinta szöveg.",
+        "tonalRamp": [
+          "oklch(15% 0.042 200)",
+          "oklch(25% 0.084 200)",
+          "oklch(35% 0.120 200)",
+          "oklch(45% 0.120 200)",
+          "oklch(55% 0.120 200)",
+          "oklch(65% 0.120 200)",
+          "oklch(80% 0.084 200)",
+          "oklch(95% 0.042 200)"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Mélytürkiz",
+        "canonical": "#007e84",
+        "purpose": "Személyzeti sáv, elsődleges gomb, behívott címke; fehér szöveggel.",
+        "tonalRamp": [
+          "oklch(15% 0.038 200)",
+          "oklch(25% 0.077 200)",
+          "oklch(35% 0.110 200)",
+          "oklch(45% 0.110 200)",
+          "oklch(55% 0.110 200)",
+          "oklch(65% 0.110 200)",
+          "oklch(80% 0.077 200)",
+          "oklch(95% 0.038 200)"
+        ]
+      },
+      "teal-ink": {
+        "role": "primary",
+        "displayName": "Mélytürkiz szöveg",
+        "canonical": "#006a6f",
+        "purpose": "Mélytürkiz szöveg és link világos alapon; elsődleges hover.",
+        "tonalRamp": [
+          "oklch(15% 0.035 200)",
+          "oklch(25% 0.070 200)",
+          "oklch(35% 0.100 200)",
+          "oklch(45% 0.100 200)",
+          "oklch(55% 0.100 200)",
+          "oklch(65% 0.100 200)",
+          "oklch(80% 0.070 200)",
+          "oklch(95% 0.035 200)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1e2124",
+        "purpose": "Szöveg, csonk, tintagomb, fókuszkeret, szakaszvonal.",
+        "tonalRamp": [
+          "oklch(15% 0.003 240)",
+          "oklch(25% 0.007 240)",
+          "oklch(35% 0.010 240)",
+          "oklch(45% 0.010 240)",
+          "oklch(55% 0.010 240)",
+          "oklch(65% 0.010 240)",
+          "oklch(80% 0.007 240)",
+          "oklch(95% 0.003 240)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Hőpapír",
+        "canonical": "#f3f6f5",
+        "purpose": "Jegycsonk és csendes panelek.",
+        "tonalRamp": [
+          "oklch(15% 0.003 180)",
+          "oklch(25% 0.007 180)",
+          "oklch(35% 0.010 180)",
+          "oklch(45% 0.010 180)",
+          "oklch(55% 0.010 180)",
+          "oklch(65% 0.010 180)",
+          "oklch(80% 0.007 180)",
+          "oklch(95% 0.003 180)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Szürkészöld alap",
+        "canonical": "#dde6e5",
+        "purpose": "Másodlagos felület, hover.",
+        "tonalRamp": [
+          "oklch(15% 0.005 190)",
+          "oklch(25% 0.010 190)",
+          "oklch(35% 0.015 190)",
+          "oklch(45% 0.015 190)",
+          "oklch(55% 0.015 190)",
+          "oklch(65% 0.015 190)",
+          "oklch(80% 0.010 190)",
+          "oklch(95% 0.005 190)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hajszálvonal",
+        "canonical": "#c9d3d2",
+        "purpose": "Díszítő sorelválasztó, nem vezérlőkeret.",
+        "tonalRamp": [
+          "oklch(15% 0.004 190)",
+          "oklch(25% 0.008 190)",
+          "oklch(35% 0.012 190)",
+          "oklch(45% 0.012 190)",
+          "oklch(55% 0.012 190)",
+          "oklch(65% 0.012 190)",
+          "oklch(80% 0.008 190)",
+          "oklch(95% 0.004 190)"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Halvány",
+        "canonical": "#5b6466",
+        "purpose": "Másodlagos szöveg és vezérlőkeret.",
+        "tonalRamp": [
+          "oklch(15% 0.003 210)",
+          "oklch(25% 0.007 210)",
+          "oklch(35% 0.010 210)",
+          "oklch(45% 0.010 210)",
+          "oklch(55% 0.010 210)",
+          "oklch(65% 0.010 210)",
+          "oklch(80% 0.007 210)",
+          "oklch(95% 0.003 210)"
+        ]
+      },
+      "urgent": {
+        "role": "secondary",
+        "displayName": "Sürgős piros",
+        "canonical": "#ea1e30",
+        "purpose": "Csak sürgős sáv, jelölés, keret, ikon, nagy félkövér fehér szöveg mögött.",
+        "tonalRamp": [
+          "oklch(15% 0.070 25)",
+          "oklch(25% 0.140 25)",
+          "oklch(35% 0.200 25)",
+          "oklch(45% 0.200 25)",
+          "oklch(55% 0.200 25)",
+          "oklch(65% 0.200 25)",
+          "oklch(80% 0.140 25)",
+          "oklch(95% 0.070 25)"
+        ]
+      },
+      "urgent-ink": {
+        "role": "secondary",
+        "displayName": "Sürgős tinta",
+        "canonical": "#c8102e",
+        "purpose": "Hibaszöveg és romboló gomb kitöltése.",
+        "tonalRamp": [
+          "oklch(15% 0.066 22)",
+          "oklch(25% 0.133 22)",
+          "oklch(35% 0.190 22)",
+          "oklch(45% 0.190 22)",
+          "oklch(55% 0.190 22)",
+          "oklch(65% 0.190 22)",
+          "oklch(80% 0.133 22)",
+          "oklch(95% 0.066 22)"
+        ]
+      },
+      "amber-ink": {
+        "role": "secondary",
+        "displayName": "Borostyán tinta",
+        "canonical": "#8a5a00",
+        "purpose": "Csak a jóváhagyásra váró állapot.",
+        "tonalRamp": [
+          "oklch(15% 0.038 75)",
+          "oklch(25% 0.077 75)",
+          "oklch(35% 0.110 75)",
+          "oklch(45% 0.110 75)",
+          "oklch(55% 0.110 75)",
+          "oklch(65% 0.110 75)",
+          "oklch(80% 0.077 75)",
+          "oklch(95% 0.038 75)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Lap",
+        "canonical": "#ffffff",
+        "purpose": "Munkafelület, mezők, választóblokkok alapja.",
+        "tonalRamp": [
+          "oklch(15% 0.002 190)",
+          "oklch(25% 0.003 190)",
+          "oklch(35% 0.005 190)",
+          "oklch(45% 0.005 190)",
+          "oklch(55% 0.005 190)",
+          "oklch(65% 0.005 190)",
+          "oklch(80% 0.003 190)",
+          "oklch(95% 0.002 190)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "code-display": {
+        "displayName": "Kijelzőkód",
+        "purpose": "A kijelző aktuális behívókódja (sorszámkiadón clamp(3.5rem, 15vmin, 9rem))."
+      },
+      "code-stub": {
+        "displayName": "Csonkkód",
+        "purpose": "A jegycsonk kódja; 1.5rem / 2.25rem / 3.625rem a csonk mérete szerint."
+      },
+      "headline": {
+        "displayName": "Belépőcím",
+        "purpose": "A gazdi nagy belépőgombjainak címe."
+      },
+      "title": {
+        "displayName": "Cím",
+        "purpose": "Szakaszcímek; a személyzeti sáv címe 700-as vastagsággal."
+      },
+      "body": {
+        "displayName": "Szöveg",
+        "purpose": "Folyó szöveg, legfeljebb 72ch."
+      },
+      "label": {
+        "displayName": "Címke",
+        "purpose": "Mezőcímkék, fülek, táblázatsorok."
+      },
+      "pill": {
+        "displayName": "Állapotcímke",
+        "purpose": "Körvonalas állapotcímkék."
+      },
+      "time": {
+        "displayName": "Idő",
+        "purpose": "Időoszlop, időpontok, azonosítók fix szélességű számokkal."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Lapos rendszer: felület-árnyék nincs; a kiválasztott rádióblokk második kerete inset 0 0 0 1px var(--color-ink), ami keret, nem emelés."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tear-in",
+        "value": "200ms cubic-bezier(0.16, 1, 0.3, 1); clip-path inset(0 0 100% 0) -> inset(0), translateY(-0.75rem) -> none",
+        "purpose": "A jegycsonk felülről beszakad (kijelző, gazdi visszaigazolás); prefers-reduced-motion mellett azonnali."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A tear-in görbéje."
+      },
+      {
+        "name": "color-transition",
+        "value": "150ms ease",
+        "purpose": "Gomb- és blokk-hover színváltás (Tailwind transition-colors)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid #1e2124; outline-offset: 2px",
+      "purpose": "Egyetlen fókuszjel minden fókuszálható elemen."
+    },
+    "touchTarget": {
+      "value": "48px",
+      "purpose": "Minden vezérlő minimális magassága."
+    }
+  },
+  "components": [
+    {
+      "name": "Jegycsonk",
+      "kind": "custom",
+      "refersTo": "ticket-stub",
+      "description": "A rendszer jele: a behívókód hőpapír csonkon, bevágással és tépővonallal.",
+      "html": "<div class=\"ds-stub\"><div class=\"ds-stub-main\"><span class=\"ds-stub-label\">Behívókód</span><span class=\"ds-code\"><span>K</span><span>7</span><span>M</span><span>4</span></span></div><span class=\"ds-stub-tear\"></span><div class=\"ds-stub-info\"><b>Előjegyzés 16:00</b><br>vár 6 perce</div></div>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-stub{--n:8px;position:relative;display:inline-flex;align-items:center;gap:16px;padding:14px 20px;border:2px solid var(--color-ink);border-radius:8px;background:var(--color-paper);color:var(--color-ink);-webkit-mask:radial-gradient(circle at left center,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent 6px,#000 6.5px) right/51% 100% no-repeat;mask:radial-gradient(circle at left center,transparent 6px,#000 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right center,transparent 6px,#000 6.5px) right/51% 100% no-repeat} .ds-stub::before,.ds-stub::after{content:\"\";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--color-ink);border-radius:9999px} .ds-stub::before{left:-10px} .ds-stub::after{right:-10px} .ds-stub-main{display:flex;flex-direction:column;gap:6px} .ds-stub-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-mute)} .ds-code{display:inline-flex;font-family:\"Atkinson Hyperlegible Mono\",ui-monospace,monospace;font-weight:800;font-size:36px;line-height:1} .ds-code span{display:inline-block;width:1.12ch;text-align:center} .ds-stub-tear{align-self:stretch;margin:-14px 0;border-left:2px dashed var(--color-ink)} .ds-stub-info{font-size:14px;line-height:1.35}"
+    },
+    {
+      "name": "Elsődleges gomb",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Mélytürkiz kitöltés fehér szöveggel; a személyzeti fő művelet.",
+      "html": "<button class=\"ds-btn-primary\">K7M4 behívása</button>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font:600 16px/1 \"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color .15s;border:0;background:var(--color-teal);color:#fff} .ds-btn-primary:hover{background:var(--color-teal-ink)} .ds-btn-primary:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-btn-primary:active{background:var(--color-teal-ink)}"
+    },
+    {
+      "name": "Tintagomb",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Nagy tinta kitöltésű gomb a türkiz mezőkön.",
+      "html": "<button class=\"ds-btn-ink\">Nincs időpontom, kódot kérek</button>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-btn-ink{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font:600 16px/1 \"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color .15s;height:auto;min-height:80px;padding:16px 32px;font-size:24px;line-height:1.2;border:0;background:var(--color-ink);color:#fff} .ds-btn-ink:hover{background:rgb(30 33 36 / .85)} .ds-btn-ink:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-btn-ink:active{background:rgb(30 33 36 / .85)}"
+    },
+    {
+      "name": "Körvonalas gomb",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "2 px tintakeret fehér lapon; másodlagos művelet.",
+      "html": "<button class=\"ds-btn-outline\">Megérkezett</button>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font:600 16px/1 \"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color .15s;border:2px solid var(--color-ink);background:#fff;color:var(--color-ink)} .ds-btn-outline:hover{background:var(--color-ground)} .ds-btn-outline:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-btn-outline:active{background:var(--color-ground)}"
+    },
+    {
+      "name": "Romboló gomb",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Sürgős tinta kitöltés fehér szöveggel; csak romboló művelet.",
+      "html": "<button class=\"ds-btn-danger\">Foglalás lemondása</button>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-btn-danger{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font:600 16px/1 \"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:background-color .15s;border:0;background:var(--color-urgent-ink);color:#fff} .ds-btn-danger:hover{background:rgb(200 16 46 / .9)} .ds-btn-danger:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-btn-danger:active{background:rgb(200 16 46 / .9)}"
+    },
+    {
+      "name": "Állapotcímke",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Körvonalas, kerek állapotcímke; a jelentést a szöveg hordozza.",
+      "html": "<span class=\"ds-pill ds-pending\">Jóváhagyásra vár</span> <span class=\"ds-pill ds-confirmed\">Megerősítve</span> <span class=\"ds-pill ds-waiting\">Várakozik</span> <span class=\"ds-pill ds-called\">Behívva</span>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-pill{display:inline-flex;align-items:center;min-height:28px;box-sizing:border-box;padding:4px 10px;border:1.5px solid currentColor;border-radius:9999px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap} .ds-pending{color:var(--color-amber-ink)} .ds-confirmed{color:var(--color-teal-ink)} .ds-waiting{background:var(--color-ink);border-color:var(--color-ink);color:#fff} .ds-called{background:var(--color-teal);border-color:var(--color-teal);color:#fff}"
+    },
+    {
+      "name": "Mező",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Címke, 48 px-es mező, súgó és magyar hibaüzenet egy oszlopban.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-nev\">Állat neve</label><input class=\"ds-input\" id=\"ds-nev\" value=\"Bodri\"><p class=\"ds-hint\">Ahogy a rendelőben szólítják.</p></div>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-field{display:flex;flex-direction:column;gap:6px;max-width:320px} .ds-label{font-size:15px;font-weight:600} .ds-input{height:48px;box-sizing:border-box;padding:4px 12px;border:1px solid var(--color-mute);border-radius:6px;background:#fff;color:var(--color-ink);font:400 16px \"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif} .ds-input:hover{border-color:var(--color-ink)} .ds-input:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;border-color:var(--color-ink)} .ds-hint{margin:0;font-size:14px;color:var(--color-mute)}"
+    },
+    {
+      "name": "Személyzeti sáv",
+      "kind": "nav",
+      "refersTo": "staff-bar",
+      "description": "Mélytürkiz felső sáv: logó, napi cím, dátumváltó, jóváhagyási chip. 1280 px alatt csak a logó keresztje látszik, a cím kisebb, így 1024 px-en egy sorban marad.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-bar-logo\"><span class=\"ds-bar-logo-text\" aria-hidden=\"true\">Minta Rendelő</span><svg class=\"ds-bar-cross\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 1.75h6.25v7h7v6.5h-7v7H9v-7H1.75v-6.5H9z\" fill=\"#12bac0\" stroke=\"#1e2124\" stroke-width=\"2\" stroke-linejoin=\"round\" transform=\"rotate(-4 12 12)\"/></svg><span class=\"ds-sr-only\">Minta Állatorvosi Rendelő</span></span><h1 class=\"ds-bar-title\">Mai nap · január 13., szerda</h1><button class=\"ds-bar-btn\">Ma</button><a class=\"ds-chip\" href=\"#\">1 jóváhagyásra vár</a></header>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-bar{display:flex;align-items:center;gap:16px;min-height:64px;padding:8px 20px;background:var(--color-teal);color:#fff} .ds-bar-logo{display:inline-flex;align-items:center;gap:.35em;font-size:18px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap} .ds-bar-cross{width:1.3em;height:1.3em;flex-shrink:0} .ds-bar-logo-text{display:none} .ds-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} .ds-bar-title{margin:0;font-size:18px;font-weight:700} @media (min-width:1280px){.ds-bar-logo-text{display:inline}.ds-bar-title{font-size:20px}} .ds-bar-btn{height:48px;padding:0 14px;border:2px solid rgb(255 255 255 / .7);border-radius:8px;background:transparent;color:#fff;font:600 14px \"Atkinson Hyperlegible Next\",sans-serif;cursor:pointer} .ds-bar-btn:hover{border-color:#fff;background:rgb(255 255 255 / .1)} .ds-bar-btn:focus-visible,.ds-chip:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-chip{margin-left:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:9999px;background:#fff;color:var(--color-teal);font-size:14px;font-weight:600;text-decoration:none} .ds-chip:hover{background:var(--color-paper)}"
+    },
+    {
+      "name": "Belépőblokk",
+      "kind": "card",
+      "refersTo": "choice-link",
+      "description": "A gazdi teljes szélességű, érinthető választása 2 px tintakerettel.",
+      "html": "<a class=\"ds-choice\" href=\"#\"><span class=\"ds-choice-text\"><span class=\"ds-choice-title\">Időpontot foglalok</span><span class=\"ds-choice-detail\">Válasszon szolgáltatást és időpontot.</span></span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-choice{display:flex;align-items:center;gap:12px;min-height:96px;box-sizing:border-box;padding:16px 20px;border:2px solid var(--color-ink);border-radius:8px;background:#fff;color:var(--color-ink);text-decoration:none;transition:background-color .15s} .ds-choice:hover{background:var(--color-paper)} .ds-choice:active{background:var(--color-ground)} .ds-choice:focus-visible{outline:3px solid var(--color-ink);outline-offset:2px;} .ds-choice-text{display:flex;flex:1;flex-direction:column;gap:4px} .ds-choice-title{font-size:22px;font-weight:800;line-height:1.25} .ds-choice-detail{font-size:15px;color:var(--color-mute)} .ds-chev{width:24px;height:24px;flex-shrink:0;transition:transform .15s} .ds-choice:hover .ds-chev{transform:translateX(2px)}"
+    },
+    {
+      "name": "Sürgős sáv",
+      "kind": "custom",
+      "refersTo": "urgent-notice",
+      "description": "A sorszámkiadó kötelező sürgős felirata; a szöveg nem kicsinyíthető.",
+      "html": "<p class=\"ds-urgent\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Sürgős esetben azonnal szóljon a személyzetnek!</p>",
+      "css": ":host{--color-turquoise:#12bac0;--color-teal:#007e84;--color-teal-ink:#006a6f;--color-ink:#1e2124;--color-paper:#f3f6f5;--color-ground:#dde6e5;--color-line:#c9d3d2;--color-mute:#5b6466;--color-urgent:#ea1e30;--color-urgent-ink:#c8102e;--color-amber-ink:#8a5a00;font-family:\"Atkinson Hyperlegible Next\",ui-sans-serif,system-ui,sans-serif;color:var(--color-ink)} .ds-urgent{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;padding:16px 24px;background:var(--color-urgent);color:#fff;font-size:20px;font-weight:800;line-height:1.25;text-align:center} .ds-urgent svg{width:1.25em;height:1.25em;flex-shrink:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A behívójegy",
+    "overview": "A rendszer egyetlen tárgy köré épül: a magyar rendelői és postai sorszám hőpapír jegycsonkja köré. A behívókód ugyanabban a csonkban jelenik meg a gazdi visszaigazolásán, a munkatárs várólistáján, a sorszámkiadón és a várótermi kijelzőn, így a gazdi és a munkatárs ugyanazt a tárgyat látja. A márka türkize nem díszítés, hanem mező: a gazdi fejléce, a kijelző és a sorszámkiadó teljes alapja, rajta mindig tinta szöveggel. A személyzet a mélytürkiz sávban dolgozik, a nap sorai fehér lapon, hajszálvonalakkal tagolva futnak.\n\nA világ hangja nyugodt, olvasható és tárgyszerű: nagy érintési célok, fix cellás számok, egyetlen betűcsalád két változatban. A rendszer elutasítja a kategória alapértelmezését: fehér SaaS-kártyákat, oldalsáv-menüt, árnyékkal emelt dobozokat, lekerekített pasztell gombokat. A mélységet keret és tónus adja, nem árnyék.",
+    "keyCharacteristics": [
+      "Egy jel: a jegycsonk (2 px tintakeret, oldalt félköríves bevágás, szaggatott tépővonal).",
+      "Türkiz mező tinta szöveggel; mélytürkiz sáv fehér szöveggel.",
+      "Atkinson Hyperlegible Next a szöveghez, Atkinson Hyperlegible Mono a kódokhoz és időkhöz.",
+      "Lapos felületek: keret, hajszálvonal és tónus tagol, árnyék nincs.",
+      "Minden vezérlő legalább 48 px magas; a fókusz 3 px-es tintakeret.",
+      "Csak világos mód: nappal használt tabletek, világos rendelő."
+    ],
+    "rules": [
+      {
+        "name": "The Ink On Turquoise Rule",
+        "body": "A márkatürkiz mezőn kizárólag tinta szöveg és tinta vezérlő áll; fehér szöveg türkizen soha.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Means Urgent Rule",
+        "body": "A piros csak sürgősséget, hibát vagy romboló műveletet jelent; más hangsúlyra nem használható.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text Carries Meaning Rule",
+        "body": "Az állapotot mindig a magyar felirat hordozza; a szín csak megerősít.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Cell Rule",
+        "body": "Minden behívókód a `CallCode` fix celláiban jelenik meg, Mono 800-zal; a kód hossza és ritmusa minden felületen azonos.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Egy betűcsalád, két változat: Next a szöveghez, Mono a kódhoz és időhöz. Harmadik betűtípus nincs.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border Not Shadow Rule",
+        "body": "Ami kiemelkedik, kerettel emelkedik ki: a jegycsonk, a belépőgomb, a fülsor és a körvonalas gomb 2 px tintakeretet kap, árnyékot soha.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** a behívókódot mindig a jegycsonkban és a `CallCode` fix celláiban mutasd, Mono 800-zal.",
+      "**Do** a márkatürkiz (#12bac0) mezőn csak tinta (#1e2124) szöveget használj.",
+      "**Do** minden vezérlőt legalább 48 px magasra méretezz, és a fókuszt 3 px-es tintakerettel, 2 px eltolással jelezd.",
+      "**Do** a mélytürkizt szövegként világos alapon #006a6f-fel írd, ne #007e84-gyel.",
+      "**Do** a hangsúlyos tárgyakat 2 px-es tintakerettel emeld ki, a sorokat hajszálvonallal (#c9d3d2) válaszd el.",
+      "**Do** az állapotot magyar felirattal írd ki; a szín csak megerősíti.",
+      "**Do** minden mozgásnak legyen csökkentett mozgású, azonnali változata."
+    ],
+    "donts": [
+      "**Don't** használj árnyékot felületek emelésére; a rendszer lapos.",
+      "**Don't** használd a pirosat (#ea1e30, #c8102e) sürgősségen, hibán és romboló műveleten kívül.",
+      "**Don't** tegyél fehér szöveget a márkatürkiz mezőre.",
+      "**Don't** használd a hajszálvonalat (#c9d3d2) vezérlő keretének; az 1 px-es vezérlőkeret halvány (#5b6466).",
+      "**Don't** építs fehér SaaS-kártyarácsot, oldalsáv-menüt vagy lekerekített pasztell gombokat.",
+      "**Don't** tegyél nagybetűs, ritkított feliratot a csonk mezőnevén és a kijelző címén kívül; cím fölé felülcímet ne.",
+      "**Don't** vezess be harmadik betűtípust vagy sötét módot."
+    ]
+  }
+}

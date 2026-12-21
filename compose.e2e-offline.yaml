@@ -1,0 +1,10 @@
+# „Internet nélkül” az E2E-példányon (ATVETEL 06/04): a Docker beépített feloldója (127.0.0.11) a szolgáltatásneveket
+# (db, mailpit, reverb-e2e) továbbra is feloldja, a külső neveket viszont a 127.0.0.1-re továbbítaná, ahol nincs feloldó.
+# Csak a kiesési próba használja, a fejlesztői konténerekhez nem nyúl. Be- és kikapcsolás az app-e2e és a reverb-e2e
+# újralétrehozásával, az E2E_VITE_HOT_FILE-lal együtt (README, „E2E-próba”):
+#   docker compose -f compose.yaml -f compose.e2e.yaml -f compose.e2e-offline.yaml up -d --no-deps app-e2e reverb-e2e
+services:
+    app-e2e:
+        dns: ['127.0.0.1']
+    reverb-e2e:
+        dns: ['127.0.0.1']

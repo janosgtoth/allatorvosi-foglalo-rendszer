@@ -1,0 +1,69 @@
+name: tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    # A .env.example a compose-hálózat nevét (db) és üres jelszót ad; a környezeti változó erősebb a .env-nél.
+    # A jelszó nem titok: csak ennek a futásnak az eldobható adatbázisát védi.
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PASSWORD: ci-only-not-a-secret
+
+    services:
+      # Ugyanaz a kép és inicializálás, mint a compose.yaml `db` szolgáltatásánál (magyar ICU-rendezés).
+      db:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: foglalo
+          POSTGRES_USER: foglalo
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+          POSTGRES_INITDB_ARGS: --locale-provider=icu --icu-locale=hu-HU
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U foglalo -d foglalo"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A service a checkout előtt indul, ezért az init-szkriptet nem lehet becsatolni: itt futtatjuk le.
+      - name: Create test database
+        env:
+          DB_CONTAINER: ${{ job.services.db.id }}
+        run: docker exec -i "$DB_CONTAINER" psql -v ON_ERROR_STOP=1 -U foglalo -d foglalo < docker/postgres/init/01-test-database.sql
+
+      # A verziók a docker/php/Dockerfile-t követik (PHP 8.5, Node 26); a composer.lock PHP 8.4.1 alatt nem települ.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.5'
+          extensions: bcmath, intl, pcntl, pdo_pgsql, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Setup Application
+        run: composer setup
+
+      - name: Run CI Checks
+        run: composer ci:check

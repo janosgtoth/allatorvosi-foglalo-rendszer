@@ -1,0 +1,45 @@
+{
+	admin off
+
+	# Az elé kerülő fordított proxy vagy alagút címe (CIDR, szóközzel; docs/UZEMELTETES.md). Csak ettől fogadja el az
+	# X-Forwarded-For/-Proto fejlécet, mástól felülírja a valódi címmel. Üresen senkitől: kívülről nem hamisítható.
+	servers {
+		trusted_proxies static {$CADDY_TRUSTED_PROXIES}
+		trusted_proxies_strict
+	}
+}
+
+# A Laravel-alkalmazás kiszolgálása (statikus fájlok közvetlenül, minden más a PHP-FPM-nek).
+# A célokat az E2E-példány (compose.e2e.yaml, web-e2e) környezeti változóval cseréli; alapból a fejlesztői app és reverb.
+(app) {
+	root * /var/www/html/public
+	encode gzip
+	php_fastcgi {$PHP_FPM_UPSTREAM:app:9000}
+	file_server
+}
+
+# Belső bejárat: a rendelő hálózata (személyzet, admin, a két tablet). Mindent kiszolgál;
+# a Laravel `EnsureInternalNetwork` szűrője a kliens címét is ellenőrzi (INTERNAL_NETWORKS).
+# A konténer :80-as portja (fejlesztéskor http://127.0.0.1:8080). Élesben a belső hosztnév, csak a LAN-on.
+:80 {
+	# Reverb WebSocket (Echo). A nyilvános bejárat ezt nem engedi át.
+	reverse_proxy /app/* {$REVERB_UPSTREAM:reverb:8080}
+	import app
+}
+
+# Nyilvános (internetes) bejárat: csak a gazdi útvonalai mennek tovább, minden más 404.
+# A jelölő fejléc miatt a Laravel minden ide érkező kérést külsőnek vesz, akkor is, ha a
+# kliens címe a Docker vagy egy alagút mögött belsőnek látszik. Lista: docs/UZEMELTETES.md.
+# A konténer :8081-es portja (fejlesztéskor http://127.0.0.1:8081). Élesben a nyilvános domain, HTTPS-sel.
+:8081 {
+	request_header X-Foglalo-Public-Entrance 1
+
+	# A jelszó-beállító oldal (meghívó- és jelszólevél linkje) is nyilvános; a /forgot-password belső marad.
+	@public path / /foglalas* /erkezes* /lemondas/* /reset-password /reset-password/* /build/* /images/* /favicon.ico /favicon.svg /apple-touch-icon.png /robots.txt
+	handle @public {
+		import app
+	}
+	handle {
+		respond "Az oldal nem található." 404
+	}
+}

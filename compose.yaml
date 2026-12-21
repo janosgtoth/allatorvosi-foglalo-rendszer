@@ -1,0 +1,189 @@
+# Helyi fejlesztői környezet. Minden kiajánlott port csak a saját gépről érhető el (127.0.0.1).
+# A queue (levelek), a scheduler (ütemezett feladatok) és a reverb az `app` képét használja (docs/UZEMELTETES.md).
+name: foglalo
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+            target: app
+        image: foglalo-app:dev
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+            # A Windows-bind mount lassú IO-ja miatt a vendor named volume-ban él; a composer.lock a projektben marad.
+            - vendor:/var/www/html/vendor
+        depends_on:
+            db:
+                condition: service_healthy
+            mailpit:
+                condition: service_started
+
+    # Élő jelzések (WebSocket). Hosti portja nincs: a böngésző a belső Caddy-bejárat /app/* útvonalán éri el.
+    reverb:
+        image: foglalo-app:dev
+        command: php artisan reverb:start --host=0.0.0.0 --port=8080
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+        depends_on:
+            - app
+
+    # Háttérfeladatok (foglalási levelek, meghívó). Óránként újraindul, így a kódváltozást is felveszi.
+    queue:
+        image: foglalo-app:dev
+        command: php artisan queue:work --sleep=3 --max-time=3600
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+        depends_on:
+            db:
+                condition: service_healthy
+
+    # Ütemezett feladatok (routes/console.php), percenként ellenőrzi.
+    scheduler:
+        image: foglalo-app:dev
+        command: php artisan schedule:work
+        restart: unless-stopped
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+        depends_on:
+            db:
+                condition: service_healthy
+
+    web:
+        image: caddy:2.11-alpine
+        restart: unless-stopped
+        environment:
+            # Megbízható proxy a Caddy előtt (docker/caddy/Caddyfile, .env.example). Üresen senki.
+            CADDY_TRUSTED_PROXIES: ${CADDY_TRUSTED_PROXIES:-}
+        ports:
+            # Belső bejárat (személyzet, admin, tabletek). Belső hálózati tabletekhez: compose.lan.yaml.
+            - '127.0.0.1:8080:80'
+            # Nyilvános bejárat próbája: csak a gazdi útvonalai (docs/UZEMELTETES.md).
+            - '127.0.0.1:8081:8081'
+        volumes:
+            - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+            - ./public:/var/www/html/public:ro
+        depends_on:
+            - app
+
+    db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:-foglalo}
+            POSTGRES_USER: ${DB_USERNAME:-foglalo}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Allitsd be a DB_PASSWORD erteket a .env fajlban}
+            # Magyar ábécérend (ICU hu-HU) minden adatbázisra; csak üres volume első inicializálásakor hat.
+            POSTGRES_INITDB_ARGS: '--locale-provider=icu --icu-locale=hu-HU'
+        volumes:
+            # PostgreSQL 18-tól a kép a /var/lib/postgresql alá, verziószámos könyvtárba ír.
+            - pgdata:/var/lib/postgresql
+            - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+
+    mailpit:
+        image: axllent/mailpit:v1.35
+        restart: unless-stopped
+        ports:
+            - '127.0.0.1:8025:8025'
+
+    vite:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+            target: node
+        image: foglalo-node:dev
+        restart: unless-stopped
+        command: npm run dev -- --host 0.0.0.0
+        environment:
+            VITE_WATCH_POLLING: 'true'
+        ports:
+            - '127.0.0.1:5173:5173'
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+            # Linuxos natív csomagok (esbuild, rollup, tailwind) külön volume-ban; a package-lock.json a projektben marad.
+            - node_modules:/var/www/html/node_modules
+
+    # Mentés (docs/UZEMELTETES.md, „Mentés és visszaállítás”). Csak a backup profillal indul, a sima `up -d` nem indítja.
+    backup:
+        image: postgres:18-alpine
+        profiles: [backup]
+        restart: unless-stopped
+        command: ['sh', '/scripts/backup-loop.sh']
+        environment:
+            PGHOST: db
+            PGUSER: ${DB_USERNAME:-foglalo}
+            PGPASSWORD: ${DB_PASSWORD}
+            # Kötelező, alapérték nélkül: üresen a backup-loop.sh hibával kilép, így fejlesztésben semmi nem menti a foglalo-t.
+            # A `:?` itt nem jó: a compose profiltól függetlenül minden parancsnál (sima `up -d` is) hibát adna.
+            BACKUP_DATABASE: ${BACKUP_DATABASE:-}
+            BACKUP_INTERVAL_MINUTES: ${BACKUP_INTERVAL_MINUTES:-15}
+            BACKUP_KEEP: ${BACKUP_KEEP:-96}
+        # Az image VOLUME-ja (/var/lib/postgresql) helyett: e nélkül minden új konténer névtelen volume-ot hagy maga után.
+        tmpfs:
+            - /var/lib/postgresql
+        volumes:
+            - ./backups:/backups
+            - ./docker/backup:/scripts:ro
+        depends_on:
+            db:
+                condition: service_healthy
+        # Unhealthy, ha a legfrissebb kész mentés régebbi, mint 2 × intervallum.
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'find /backups -maxdepth 1 -name "$${BACKUP_DATABASE}-*.dump" -mmin -$$(($${BACKUP_INTERVAL_MINUTES} * 2)) | grep -q .',
+                ]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 2m
+
+    # Próba-visszaállítás eldobható szerverre (docs/UZEMELTETES.md, „Visszaállítás”). Az adat tmpfs-en: nincs port,
+    # nincs volume, nincs init-kötet (az a foglalo_test-et is létrehozná). Takarítás: `--profile restore-probe rm -sf`.
+    db-restore-probe:
+        image: postgres:18-alpine
+        profiles: [restore-probe]
+        # A verify-restore.sh őre ezt a nevet várja.
+        hostname: db-restore-probe
+        environment:
+            POSTGRES_DB: foglalo_restore_probe
+            POSTGRES_USER: ${DB_USERNAME:-foglalo}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            POSTGRES_INITDB_ARGS: '--locale-provider=icu --icu-locale=hu-HU'
+        tmpfs:
+            - /var/lib/postgresql
+        volumes:
+            - ./backups:/backups:ro
+            - ./docker/backup:/scripts:ro
+        healthcheck:
+            # TCP-n: az inicializáló ideiglenes szerver csak socketen figyel, így az még nem „healthy”.
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+                ]
+            interval: 2s
+            timeout: 5s
+            retries: 30
+
+volumes:
+    pgdata:
+    vendor:
+    node_modules:

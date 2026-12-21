@@ -1,0 +1,74 @@
+# E2E-példány a Playwright-próbákhoz: ugyanaz a kód és kép, de a foglalo_test adatbázison, saját Reverbbel és Caddyvel.
+# Külön szolgáltatásnevek: a fejlesztői app, db, web, reverb konténerhez nem nyúl. Minden port csak a 127.0.0.1-re kötve.
+#   http://127.0.0.1:8090  belső bejárat (személyzet, tabletek)
+#   http://127.0.0.1:8091  nyilvános bejárat (ugyanaz a szabály, mint a 8081-esé: csak a gazdi útvonalai)
+#
+# Indítás (a fejlesztői stack, köztük a db, a mailpit és a vite fut):
+#   docker compose -f compose.yaml -f compose.e2e.yaml up -d --no-deps app-e2e reverb-e2e web-e2e
+# A próba és a tesztzár: README, „E2E-próba (Playwright)”.
+
+x-e2e-env: &e2e-env
+    APP_ENV: e2e
+    # A levelek és az érkezési link (ArrivalLink) a nyilvános E2E-bejáratra mutat.
+    APP_URL: http://127.0.0.1:8091
+    # Csak a teszt-adatbázis; a foglalo:e2e-prepare is megtagadja a futást máshol.
+    DB_DATABASE: foglalo_test
+    # Saját munkamenet-süti: a 127.0.0.1 sütijei portfüggetlenek, így nem írja felül a 8080-as belépést.
+    SESSION_COOKIE: foglalo_e2e_session
+    LOG_CHANNEL: stderr
+    # A levelek azonnal, a Mailpitbe mennek (valódi címre soha).
+    QUEUE_CONNECTION: sync
+    MAIL_MAILER: smtp
+    MAIL_HOST: mailpit
+    MAIL_PORT: '1025'
+    # Saját Reverb-szerver: a jelzések nem keverednek a fejlesztői példányéval.
+    REVERB_HOST: reverb-e2e
+    # Rövid kijelzős láthatóság, hogy a lejárat óraállítás nélkül kipróbálható legyen (a pontos határt a Pest igazolja).
+    CALL_VISIBLE_MINUTES: '1'
+    # Külső beágyazás nélkül: a próbák minden külső kérést hibának vesznek (external-guard), a .env Facebook-oldala itt üres.
+    FACEBOOK_PAGE_URL: ''
+
+services:
+    app-e2e:
+        image: foglalo-app:dev
+        restart: unless-stopped
+        environment:
+            <<: *e2e-env
+            # Build mód: E2E_VITE_HOT_FILE=/var/www/html/storage/framework/nincs-hot (nem létező fájl), így a public/build-et szolgálja ki.
+            # Üresen a public/hot, vagyis a Vite dev szerver (README, „E2E-próba”).
+            VITE_HOT_FILE: ${E2E_VITE_HOT_FILE:-}
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+        depends_on:
+            db:
+                condition: service_healthy
+            mailpit:
+                condition: service_started
+
+    reverb-e2e:
+        image: foglalo-app:dev
+        command: php artisan reverb:start --host=0.0.0.0 --port=8080
+        restart: unless-stopped
+        environment: *e2e-env
+        volumes:
+            - .:/var/www/html
+            - vendor:/var/www/html/vendor
+        depends_on:
+            - app-e2e
+
+    web-e2e:
+        image: caddy:2.11-alpine
+        restart: unless-stopped
+        # A fejlesztői Caddyfile, átirányítva az E2E-alkalmazásra és -Reverbre.
+        environment:
+            PHP_FPM_UPSTREAM: app-e2e:9000
+            REVERB_UPSTREAM: reverb-e2e:8080
+        ports:
+            - '127.0.0.1:8090:80'
+            - '127.0.0.1:8091:8081'
+        volumes:
+            - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+            - ./public:/var/www/html/public:ro
+        depends_on:
+            - app-e2e

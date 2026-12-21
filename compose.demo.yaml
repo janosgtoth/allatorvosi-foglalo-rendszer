@@ -1,0 +1,98 @@
+# Helyi elfogadó példány a Railway-demóhoz (README „Demó Railway-en”): ugyanazok a képek (docker/demo/Dockerfile),
+# ugyanazok a változónevek, saját projektnév, saját volume-ok. A fejlesztői foglalo projekthez nem nyúl.
+# Minden parancs: docker compose -f compose.demo.yaml --env-file .env.demo …
+#   http://127.0.0.1:8180          a demó (minden felület, közös jelszóval)
+#   http://127.0.0.1:8180/mailpit/ a tesztpostafiók (ugyanazzal a jelszóval)
+# A szolgáltatásnevek a Railway-szolgáltatásokéi; ott a címek <név>.railway.internal alakúak.
+name: foglalo-demo
+
+x-app: &app
+    image: foglalo-demo-app:latest
+    restart: unless-stopped
+    env_file: .env.demo
+    depends_on:
+        db:
+            condition: service_healthy
+
+services:
+    app:
+        <<: *app
+        build:
+            context: .
+            dockerfile: docker/demo/Dockerfile
+            args:
+                DEMO_SERVICE: app
+                VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+
+    queue:
+        <<: *app
+        command: php artisan queue:work --sleep=3
+
+    scheduler:
+        <<: *app
+        command: php artisan schedule:work
+
+    # [::]: a Railway belső hálózata IPv6 is lehet; Linuxon ez az IPv4-kapcsolatot is fogadja.
+    reverb:
+        <<: *app
+        command: php artisan reverb:start --host=[::] --port=8080
+
+    web:
+        image: foglalo-demo-web:latest
+        build:
+            context: .
+            dockerfile: docker/demo/Dockerfile
+            args:
+                DEMO_SERVICE: web
+                VITE_REVERB_APP_KEY: ${REVERB_APP_KEY}
+        restart: unless-stopped
+        env_file: .env.demo
+        environment:
+            # Hiányzó --env-file .env.demo ellen: a fejlesztői .env-ben nincs ilyen változó.
+            DEMO_AUTH_USER: '${DEMO_AUTH_USER:?Futtasd igy - docker compose -f compose.demo.yaml --env-file .env.demo}'
+            PHP_FPM_UPSTREAM: app:9000
+            REVERB_UPSTREAM: reverb:8080
+            MAILPIT_UPSTREAM: mailpit:8025
+        ports:
+            - '127.0.0.1:8180:8080'
+        depends_on:
+            - app
+            - reverb
+            - mailpit
+
+    db:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${DB_DATABASE}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:?Allitsd be a DB_PASSWORD erteket a .env.demo fajlban}
+            # Magyar ábécérend; csak üres volume első inicializálásakor hat. A btree_gist-et a migráció hozza létre.
+            POSTGRES_INITDB_ARGS: '--locale-provider=icu --icu-locale=hu-HU'
+        volumes:
+            # A Railway-volume csatolási pontja is ez; a PGDATA a kép alapértéke (/var/lib/postgresql/18/docker).
+            - pgdata:/var/lib/postgresql
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+
+    mailpit:
+        image: axllent/mailpit:v1.35
+        restart: unless-stopped
+        environment:
+            # A felület a web szolgáltatás /mailpit/ útvonalán, a közös jelszó mögött. Saját portja nincs kiajánlva.
+            MP_WEBROOT: /mailpit/
+
+volumes:
+    pgdata:
+
+networks:
+    default:
+        # A Railway belső hálózatához hasonlóan kettős (IPv4 + IPv6) verem.
+        enable_ipv6: true

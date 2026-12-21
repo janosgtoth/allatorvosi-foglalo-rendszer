@@ -1,0 +1,44 @@
+# Bemutatópéldány (README „Demó Railway-en”): minden felület egy domainen. Jelszó csak a Mailpit előtt van: a munkatársi
+# oldalakat a belépés, a tableteket a párosítás védi.
+# A fejlesztői és éles docker/caddy/Caddyfile-tól eltér: nincs külön nyilvános bejárat, a Laravel minden kérést
+# belsőnek vesz (INTERNAL_NETWORKS=0.0.0.0/0,::/0 a demó környezetében).
+{
+	admin off
+
+	# A Railway peremproxyja (CIDR, szóközzel), az első telepítéskor kimérve (README). Üresen senki: a kliens-IP
+	# kívülről nem hamisítható, de minden látogató a proxy címének látszik. 0.0.0.0/0 tilos.
+	servers {
+		trusted_proxies static {$CADDY_TRUSTED_PROXIES}
+		trusted_proxies_strict
+	}
+}
+
+# A Railway a PORT változóban adja a portot; helyben 8080 (compose.demo.yaml: 127.0.0.1:8180).
+:{$PORT:8080} {
+	# Hozzáférési napló a Railway naplójába: ebből mérhető a peremproxy címe (remote_ip) és a fejlécei.
+	# A Caddy az Authorization és a Cookie fejlécet nem írja ki.
+	log
+
+	# A demó a rendelő nevét viseli, de nem foglal valódi időpontot: keresőben ne jelenjen meg.
+	header X-Robots-Tag "noindex, nofollow"
+
+	# Tesztpostafiók (MP_WEBROOT=/mailpit/), saját élő frissítéssel (WebSocket). Jelszó kell, mert itt a
+	# jelszó-visszaállító levelek is olvashatók: nyitott Mailpittel bárki átvehetné a demó fiókjait.
+	handle /mailpit* {
+		basic_auth {
+			{$DEMO_AUTH_USER} {$DEMO_AUTH_HASH}
+		}
+		reverse_proxy {$MAILPIT_UPSTREAM}
+	}
+
+	handle {
+		# Reverb WebSocket (Echo).
+		reverse_proxy /app/* {$REVERB_UPSTREAM}
+
+		root * /var/www/html/public
+		encode gzip
+		# A Caddy képében a public/ van (statikus fájlok, index.php a try_files-hoz), a PHP-kód a php-fpm képében fut.
+		php_fastcgi {$PHP_FPM_UPSTREAM}
+		file_server
+	}
+}
